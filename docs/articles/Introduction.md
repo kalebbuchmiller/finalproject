@@ -84,6 +84,8 @@ Here are some specifications for the current image used in this project:
 | nhanesA version      | 1.4.1                                   |
 | Date of analysis     | 2026-12-10                              |
 
+### References
+
 Ale, Laha, Robert Gentleman, Christopher Endres, et al. 2025. “Enhancing
 Statistical Analysis of Real World Data.” *Database : The Journal of
 Biological Databases and Curation* (England) 2025 (January).

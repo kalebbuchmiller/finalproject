@@ -217,4 +217,4 @@ Most of the association can be explained by the covariates. Age was the stronges
 
 These results are weaker than many earlier studies, which found a consistent income gradient in hypertension [@Leng2015; @Schultz2018]. One reason may be the definition of hypertension. This analysis uses the 2017 ACC/AHA guideline, which lowered the threshold from 140/90 mmHg to 130/80 mmHg [@Whelton2018]. Much of the earlier literature used the 140/90 cutoff. The lower threshold classifies more people as hypertensive at every income level, which could make differences between income groups harder to detect.
 
-## References
+# References
