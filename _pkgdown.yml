@@ -4,3 +4,11 @@ template:
 navbar:
   structure:
     left: [articles]
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - Introduction
+  - epiconnector_docker
+  - analysis
+  - proposal
