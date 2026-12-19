@@ -1,12 +1,16 @@
-# finalproject
+# Working with the Latest NHANES Data
 
-Instructions and template for projects for 2026 HSPH BST260
+Working with the newest NHANES data in R usually means downloading every table
+from the CDC website, which is slow and hard to reproduce. The Epiconnector
+Docker image fixes this by packaging R, RStudio, and a local database of
+nearly all public NHANES data into one container.
 
-Your project will be a working GitHub pages site that presents your interpretation
-of features of public health datasets.
-
-Please see [instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html) to set up the infrastructure for your project and to learn about available datasets
-
-Please see [project suggestion text](https://vjcitn.github.io/bst260project-template/articles/stubs.html) for
-some suggestions of how you might proceed with project work on selected datasets.  More content will be
-added to this page in the near future.
+The site has three articles. The Introduction explains the project and the
+data, Vignette 1 walks through running the container and pulling tables with
+nhanesA, and Vignette 2 uses that data to study income and hypertension. To
+follow along, you'll need [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+and about 30 GB of free disk space. To learn more, visit
+[epiconnector.org](https://epiconnector.org), the
+[nhanesA package on CRAN](https://cran.r-project.org/package=nhanesA), or the
+[CDC's NHANES page](https://www.cdc.gov/nchs/nhanes/), and feel free to open
+an issue with questions.
