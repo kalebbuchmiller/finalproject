@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/vjcitn/bst260project-template/NA/NA/NA/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://kalebbuchmiller.github.io/finalproject/NA/NA/NA/blob/HEAD/DESCRIPTION)
 
 Buchmiller K (2026). *finalproject: project code and narrative*. R
 package version 0.0.3,

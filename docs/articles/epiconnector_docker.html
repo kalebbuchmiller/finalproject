@@ -31,16 +31,13 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/analysis.html">Income Group and Mortality by State in U.S. Adults, NHANES 2021 to 2023</a></li>
+<li><a class="dropdown-item" href="../articles/analysis.html">Income and Hypertension in U.S. Adults, NHANES 2021 to 2023</a></li>
     <li><a class="dropdown-item" href="../articles/epiconnector_docker.html">Containerized NHANES</a></li>
-    <li><a class="dropdown-item" href="../articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
     <li><a class="dropdown-item" href="../articles/Introduction.html">Introduction to NHANES, Containerization, and Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/proposal.html">proposal</a></li>
-    <li><a class="dropdown-item" href="../articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
   </ul>
 </li>
       </ul>
@@ -71,20 +68,154 @@
 
 
 
-    <section class="section level2"><h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
+    <section class="section level2"><h2 id="goal">Goal<a class="anchor" aria-label="anchor" href="#goal"></a>
 </h2>
-<!--
-2 to 3 sentences. By the end, the reader will:
-1. Understand what a container is and why it helps with NHANES.
-2. Launch the Epiconnector NHANES image and open RStudio in a browser.
-3. Use nhanesA inside the container to find, pull, merge, and clean
-   2021 to 2023 tables.
-4. Save an analysis-ready file to their own machine for vignette 2.
--->
-</section><section class="section level2"><h2 id="container-concepts">Container concepts<a class="anchor" aria-label="anchor" href="#container-concepts"></a>
+<p>In this vignette, I will walk through how to run the Epiconnector NHANES Docker image and use the nhanesA package inside it to pull NHANES tables and process them into a dataset.</p>
+</section><section class="section level2"><h2 id="the-container-concept">The container concept<a class="anchor" aria-label="anchor" href="#the-container-concept"></a>
 </h2>
-<p>&lt;!– GOAL: Build the mental model before any commands. Use one running analogy and stick with</p>
-</section><script id="quarto-html-after-body" type="application/javascript">
+<p>A container is an environment that acts as a snapshot of the current version of software, data, and packages. It is this characteristic that makes containerization a solution for the reproducibility problem described in the introduction. A Docker container image is a lightweight, standalone, executable package of software that includes everything needed to run an application: code, runtime, system tools, system libraries and settings <span class="citation" data-cites="DockerContainer">(<a href="#ref-DockerContainer" role="doc-biblioref">Docker Inc. 2025</a>)</span>.</p>
+</section><section class="section level2"><h2 id="images-containers-vms">Images, containers, VMs<a class="anchor" aria-label="anchor" href="#images-containers-vms"></a>
+</h2>
+<p>An image is a read-only template identified with a name and tag, and a container is an instance of an image. Each container starts from the same original state. In this analysis, I use the Epiconnector image, which includes R, a server, tidyverse packages, and the PostgreSQL database of NHANES data. Docker adds another degree of reproducibility by running a Linux virtual machine in the background. VMs emulate an entire computer, allowing the operating system to be versioned as well <span class="citation" data-cites="WikiVM">(<a href="#ref-WikiVM" role="doc-biblioref">Wikipedia contributors 2026</a>)</span>. Below are some details of what I’m running:</p>
+<table class="table caption-top">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 70%">
+</colgroup>
+<thead><tr class="header">
+<th>Specification</th>
+<th>Value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Image</td>
+<td><code>epiconnector/nhanes-postgresql:0.14.0</code></td>
+</tr>
+<tr class="even">
+<td>Digest</td>
+<td><code>sha256:18df5684543d...daa89d9</code></td>
+</tr>
+<tr class="odd">
+<td>NHANES snapshot date</td>
+<td>2025-10-13</td>
+</tr>
+<tr class="even">
+<td>Base image</td>
+<td><code>rocker/tidyverse</code></td>
+</tr>
+<tr class="odd">
+<td>R / nhanesA</td>
+<td>4.5.1 / 1.4.1</td>
+</tr>
+<tr class="even">
+<td>Download / disk size</td>
+<td>about 5.9 GB / 29.4 GB</td>
+</tr>
+<tr class="odd">
+<td>Platform</td>
+<td>linux/amd64 (runs under emulation on Apple Silicon)</td>
+</tr>
+</tbody>
+</table></section><section class="section level2"><h2 id="how-to-connect-to-the-epiconnector-image">How to connect to the Epiconnector image*<a class="anchor" aria-label="anchor" href="#how-to-connect-to-the-epiconnector-image"></a>
+</h2>
+<section class="level2"><h3 id="step-0-install-docker-desktop">Step 0: Install Docker Desktop<a class="anchor" aria-label="anchor" href="#step-0-install-docker-desktop"></a>
+</h3>
+<p>Download Docker Desktop from docker.com, install it, and open it so it is running in the background.</p>
+<p>On an Apple Silicon Mac, open Docker Desktop’s Settings, go to General, and turn on “Use Rosetta for x86_64/amd64 emulation on Apple Silicon.” The image is only built for Intel-style (amd64) processors, so Macs with M-series chips have to emulate it. Without Rosetta, it runs much more slowly.</p>
+</section><section class="level2"><h3 id="step-1-pull-the-image">Step 1: Pull the image<a class="anchor" aria-label="anchor" href="#step-1-pull-the-image"></a>
+</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> pull <span class="at">--platform</span><span class="op">=</span>linux/amd64 epiconnector/nhanes-postgresql:0.14.0</span></code></pre></div>
+<p>This downloads the image from Docker Hub. It’s about 6 GB, so do it on a good internet connection. The <code>--platform=linux/amd64</code> flag tells Docker which version of the image to get, which matters on Apple Silicon. You only need to pull once; after that, the image stays on your computer.</p>
+</section><section class="level2"><h3 id="step-2-confirm-the-download">Step 2: Confirm the download<a class="anchor" aria-label="anchor" href="#step-2-confirm-the-download"></a>
+</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> images epiconnector/nhanes-postgresql</span></code></pre></div>
+<p>This lists the image if it downloaded correctly. When I ran it, the image took up 29.4 GB on disk, so make sure you have room before pulling.</p>
+</section><section class="level2"><h3 id="step-3-start-the-container">Step 3: Start the container<a class="anchor" aria-label="anchor" href="#step-3-start-the-container"></a>
+</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">--name</span> nhanes-pg <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--platform</span><span class="op">=</span>linux/amd64 <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> 8787:8787 <span class="dt">\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> <span class="st">"/Users/kalebbuchmiller/Documents/School/Fall 2026/Data Science/dsfinalproj:/HostData"</span> <span class="dt">\</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> <span class="st">'CONTAINER_USER_USERNAME=test'</span> <span class="dt">\</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> <span class="st">'CONTAINER_USER_PASSWORD=test'</span> <span class="dt">\</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  epiconnector/nhanes-postgresql:0.14.0</span></code></pre></div>
+<p>This starts a container from the image. Replace the path after <code>-v</code> with the path to your own project folder, and keep the quotes if the path has spaces in it. Here’s what each part does:</p>
+<table class="table caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Part</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>--rm</code></td>
+<td>Deletes the container when it stops</td>
+</tr>
+<tr class="even">
+<td><code>--name nhanes-pg</code></td>
+<td>Gives the container a name so it’s easy to refer to</td>
+</tr>
+<tr class="odd">
+<td><code>-d</code></td>
+<td>Runs it in the background</td>
+</tr>
+<tr class="even">
+<td><code>--platform=linux/amd64</code></td>
+<td>Uses the amd64 version of the image</td>
+</tr>
+<tr class="odd">
+<td><code>-p 8787:8787</code></td>
+<td>Makes RStudio available at <code>localhost:8787</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>-v ...:/HostData</code></td>
+<td>Links my project folder to <code>/HostData</code> inside the container</td>
+</tr>
+<tr class="odd">
+<td><code>-e ...</code></td>
+<td>Sets the RStudio username and password</td>
+</tr>
+</tbody>
+</table>
+<p>If it works, Docker prints a long container ID.</p>
+</section><section class="level2"><h3 id="step-4-check-that-its-running">Step 4: Check that it’s running<a class="anchor" aria-label="anchor" href="#step-4-check-that-its-running"></a>
+</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> ps <span class="at">--filter</span> name=nhanes-pg</span></code></pre></div>
+<p>This shows the container’s status. You want to see “Up” and the port mapping <code>0.0.0.0:8787-&gt;8787/tcp</code>.</p>
+</section><section class="level2"><h3 id="step-5-record-the-versions">Step 5: Record the versions<a class="anchor" aria-label="anchor" href="#step-5-record-the-versions"></a>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec nhanes-pg cat /tmp/COLLECTION_DATE</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec nhanes-pg Rscript <span class="at">-e</span> <span class="st">'cat(R.version.string, "\n"); cat("nhanesA", as.character(packageVersion("nhanesA")), "\n")'</span></span></code></pre></div>
+<p><code>docker exec</code> runs a command inside the container without opening it. The first line shows the date the NHANES data snapshot was collected (2025-10-13). The second shows the R and nhanesA versions inside the container (R 4.5.1 and nhanesA 1.4.1). These are worth recording so someone else can reproduce your work.</p>
+</section><section class="level2"><h3 id="step-6-open-rstudio">Step 6: Open RStudio<a class="anchor" aria-label="anchor" href="#step-6-open-rstudio"></a>
+</h3>
+<p>Go to <code>http://localhost:8787</code> in your browser and log in with the username and password from Step 3 (<code>test</code> / <code>test</code>).</p>
+<p>On my Mac, this took a few minutes to load the first time because of the emulation. If the page doesn’t load, wait a bit and refresh.</p>
+</section><section class="level2"><h3 id="step-7-test-nhanesa">Step 7: Test nhanesA<a class="anchor" aria-label="anchor" href="#step-7-test-nhanesa"></a>
+</h3>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://cran.r-project.org/package=nhanesA" class="external-link">nhanesA</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/nhanesA/man/nhanes.html" class="external-link">nhanes</a></span><span class="op">(</span><span class="st">"DEMO_L"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">demo</span><span class="op">)</span></span></code></pre></div>
+<p>Run this in the RStudio window from Step 6. I turned off my wifi before running it to make sure the data was coming from the container’s local database and not the CDC website. It loaded the 2021 to 2023 demographics table (11,933 participants, 27 variables) in under 0.2 seconds.</p>
+</section><section class="level2"><h3 id="step-8-stop-the-container">Step 8: Stop the container<a class="anchor" aria-label="anchor" href="#step-8-stop-the-container"></a>
+</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> stop nhanes-pg</span></code></pre></div>
+<p>This shuts the container down when you’re done. Because of <code>--rm</code>, the container is deleted, but the image stays on your computer and anything you saved to <code>/HostData</code> stays in your project folder. To start again, rerun Step 3.</p>
+<p>*<em>This summary of my steps was made with the assistance of Claude AI, which added additional context that is useful for those new to containerization. It is proof-read and provides an accurate representation of the necessary steps.</em></p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-DockerContainer" class="csl-entry" role="listitem">
+Docker Inc. 2025. <em>What Is a Container?</em> <a href="https://www.docker.com/resources/what-container/" class="external-link">https://www.docker.com/resources/what-container/</a>.
+</div>
+<div id="ref-WikiVM" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026. <em>Virtual Machine</em>. Wikipedia, The Free Encyclopedia. <a href="https://en.wikipedia.org/wiki/Virtual_machine" class="external-link">https://en.wikipedia.org/wiki/Virtual_machine</a>.
+</div>
+</div>
+</section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -167,7 +298,8 @@
       }
     }
   });
-  </script></main>
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 

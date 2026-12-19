@@ -31,16 +31,13 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/analysis.html">Income Group and Mortality by State in U.S. Adults, NHANES 2021 to 2023</a></li>
+<li><a class="dropdown-item" href="../articles/analysis.html">Income and Hypertension in U.S. Adults, NHANES 2021 to 2023</a></li>
     <li><a class="dropdown-item" href="../articles/epiconnector_docker.html">Containerized NHANES</a></li>
-    <li><a class="dropdown-item" href="../articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
     <li><a class="dropdown-item" href="../articles/Introduction.html">Introduction to NHANES, Containerization, and Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/proposal.html">proposal</a></li>
-    <li><a class="dropdown-item" href="../articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
   </ul>
 </li>
       </ul>
@@ -73,7 +70,7 @@
 
     <section class="section level2"><h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>This project shows how to work with the most recent cycle of the National Health and Nutrition Examination Survey (NHANES) in R, using a containerized environment from the Epiconnector project. It is organized as two vignettes. The first covers the environment itself, introducing the lay audience to what a container is, how to launch the Epiconnector NHANES image, and how to use the nhanesA package inside it to pull and process data into a form that is ready for typical EDA. The second uses that data to examine the relationship between income group and mortality by state in U.S. adults.</p>
+<p>Throughout this project, I will demonstrate how to work with the most recent cycle of the National Health and Nutrition Examination Survey (NHANES) in R, using a containerized environment from the Epiconnector project. It is organized as two vignettes. The first covers the environment itself, introducing the lay audience to what a container is, how to launch the Epiconnector NHANES image, and how to use the nhanesA package inside it to pull and process data into a form that is ready for typical EDA. The second uses that data to examine the relationship between income and hypertension in U.S. adults, as an additional exploration of the relationship as described in literature <span class="citation" data-cites="Schultz2018">(<a href="#ref-Schultz2018" role="doc-biblioref">Schultz et al. 2018</a>)</span>. This analysis will include common confounders such as race, sex, age, and race, and mediators such as smoking status and BMI.</p>
 </section><section class="section level2"><h2 id="nhanes">NHANES<a class="anchor" aria-label="anchor" href="#nhanes"></a>
 </h2>
 <p>NHANES combines data from many sources (interviews, physical examinations, laboratory tests, etc.) in order to provide a sample of robust health data for the U.S. population. The idea of “continuous” NHANES (continous collection of data, published every two years) has been in operation since 1999, with the exception of disruptions during COVID, while the survey itself originated in the early 1960s. These cyclical publications include a variety of separate files.</p>
@@ -83,21 +80,76 @@
 <p>“nhanesA” is a package that allows users to download current versions of NHANES data from their website. Still, this package alone fails to address other common NHANES challenges. For example, NHANES files are commonly updated, with prior versions no longer accessible. Reproducibility becomes an issue whenever researchers want to use what they believe to be the same data. Additionally, when looking for patterns across years, many new data files will have fields that were not recorded in a previous cycle, and vice versa.</p>
 </section><section class="section level2"><h2 id="containerized-nhanes">Containerized NHANES<a class="anchor" aria-label="anchor" href="#containerized-nhanes"></a>
 </h2>
-<p>Epiconnector is a resource actively under development to address these challenges. It provides a Docker image containing R, RStudio Server, and a PostgreSQL database loaded with public NHANES data. Inside the container, the “nhanesA” package mentioned above will read from the local database instead of the CDC website, without changes to the user’s code. This allows for a fixed image of the data.</p>
-<p>The current image (as of 12/18/26) can be found here:</p>
-<p>Current image name and tag (last seen: epiconnector/nhanes-postgresql:0.14.0; check github.com/epiconnector/nhanes-postgres). // Which tables are excluded from the database (README lists youth survey, DXA, and some pre-pandemic tables)?</p>
-</section><section class="section level2"><h2 id="acknowledgments-and-references">Acknowledgments and references<a class="anchor" aria-label="anchor" href="#acknowledgments-and-references"></a>
-</h2>
-<!--
-TODO:
-- Endres et al., "nhanesA: achieving transparency and reproducibility in NHANES
-  research," Database, 2024 (doi:10.1093/database/baae028).
-- The Epiconnector paper in Database (academic.oup.com/database/article/8340171).
-  VERIFY ONLINE: full author list and year.
-- CDC NHANES as the data source.
-- Vincent Carey / BST260.
-add a references.bib and `bibliography: references.bib` in the YAML.
--->
+<p>Epiconnector is a resource actively under development to address these challenges. It provides a Docker image containing R, RStudio Server, and a PostgreSQL database loaded with public NHANES data <span class="citation" data-cites="Ale2025">(<a href="#ref-Ale2025" role="doc-biblioref">Ale et al. 2025</a>)</span>. Inside the container, the “nhanesA” package mentioned above will read from the local database instead of the CDC website, without changes to the user’s code. This allows for a fixed image of the data.</p>
+<p>Here are some specifications for the current image used in this project:</p>
+<ul>
+<li>
+<strong>Image:</strong> <code>epiconnector/nhanes-postgresql:0.14.0</code>
+</li>
+<li>
+<strong>Image digest:</strong> <code>sha256:18df5684543d864fe26b9d1fd8469247322b1af72cfc24abe5a5c2c16daa89d9</code>
+</li>
+<li>
+<strong>NHANES snapshot date:</strong> October 13, 2025</li>
+<li>
+<strong>Base image:</strong> rocker/tidyverse (Ubuntu, R, RStudio Server, tidyverse)</li>
+<li>
+<strong>Software inside the container:</strong> R 4.5.1, nhanesA 1.4.1</li>
+<li>
+<strong>Size:</strong> about 5.9 GB to download and 29.4 GB on disk after unpacking</li>
+<li>
+<strong>Platform:</strong> linux/amd64 only. Apple Silicon Macs run it through Rosetta emulation, which makes startup slower (several minutes on first launch).</li>
+<li>
+<strong>Ports:</strong> 8787 (RStudio Server), 22 (SSH), 5432 (PostgreSQL); only 8787 is needed for this project</li>
+<li>
+<strong>Most recent cycle:</strong> 2021 to 2023 (table suffix <code>_L</code>); the manifest lists 83 public tables for this cycle, including demographics (<code>DEMO_L</code>), blood pressure (<code>BPXO_L</code>), body measures (<code>BMX_L</code>), and cholesterol (<code>HDL_L</code>, <code>TCHOL_L</code>)</li>
+<li>
+<strong>Speed:</strong> <code>nhanes("DEMO_L")</code> (11,933 participants, 27 variables) loaded in under 0.2 seconds with no internet connection</li>
+</ul>
+<table class="table caption-top">
+<thead><tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Docker image</td>
+<td><code>epiconnector/nhanes-postgresql:0.14.0</code></td>
+</tr>
+<tr class="even">
+<td>Image digest</td>
+<td><code>sha256:18df5684...daa89d9</code></td>
+</tr>
+<tr class="odd">
+<td>NHANES snapshot date</td>
+<td>2025-10-13</td>
+</tr>
+<tr class="even">
+<td>NHANES cycle</td>
+<td>2021 to 2023 (<code>_L</code>)</td>
+</tr>
+<tr class="odd">
+<td>R version</td>
+<td>4.5.1</td>
+</tr>
+<tr class="even">
+<td>nhanesA version</td>
+<td>1.4.1</td>
+</tr>
+<tr class="odd">
+<td>Date of analysis</td>
+<td>2026-12-10</td>
+</tr>
+</tbody>
+</table>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Ale2025" class="csl-entry" role="listitem">
+Ale, Laha, Robert Gentleman, Christopher Endres, et al. 2025. <span>“Enhancing Statistical Analysis of Real World Data.”</span> <em>Database : The Journal of Biological Databases and Curation</em> (England) 2025 (January). <a href="https://doi.org/10.1093/database/baaf073" class="external-link">https://doi.org/10.1093/database/baaf073</a>.
+</div>
+<div id="ref-Schultz2018" class="csl-entry" role="listitem">
+Schultz, William M., Heval M. Kelli, John C. Lisko, et al. 2018. <span>“Socioeconomic Status and Cardiovascular Outcomes: Challenges and Interventions.”</span> <em>Circulation</em> (United States) 137 (20): 2166–78. <a href="https://doi.org/10.1161/CIRCULATIONAHA.117.029652" class="external-link">https://doi.org/10.1161/CIRCULATIONAHA.117.029652</a>.
+</div>
+</div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

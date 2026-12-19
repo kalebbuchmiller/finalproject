@@ -1,47 +1,31 @@
-# finalproject
+# Working with the Latest NHANES Data
 
-Instructions and template for projects for 2026 HSPH BST260
+Working with the newest NHANES data in R usually means downloading every
+table from the CDC website, which is slow and hard to reproduce. The
+Epiconnector Docker image fixes this by packaging R, RStudio, and a
+local database of nearly all public NHANES data into one container.
 
-Your project will be a working GitHub pages site that presents your
-interpretation of features of public health datasets.
+The site has three articles. The Introduction explains the project and
+the data, Vignette 1 walks through running the container and pulling
+tables with nhanesA, and Vignette 2 uses that data to study income and
+hypertension. To follow along, you’ll need [Docker
+Desktop](https://www.docker.com/products/docker-desktop/) and about 30
+GB of free disk space. To learn more, visit
+[epiconnector.org](https://epiconnector.org), the [nhanesA package on
+CRAN](https://cran.r-project.org/package=nhanesA), or the [CDC’s NHANES
+page](https://www.cdc.gov/nchs/nhanes/), and feel free to open an issue
+with questions.
 
-Please see
-[instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
-to set up the infrastructure for your project and to learn about
-available datasets
-
-Please see [project suggestion
-text](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
-for some suggestions of how you might proceed with project work on
-selected datasets. More content will be added to this page in the near
-future.
-
-# Package index
-
-## All functions
-
-- [`cdcfiremort`](https://github.com/vjcitn/bst260project-template/reference/cdcfiremort.md)
-  : data from CDC on rates of mortality by firearm by state by year
-- [`cdcmurd`](https://github.com/vjcitn/bst260project-template/reference/cdcmurd.md)
-  : data from CDC on homicide rates by state by year
-- [`gunleg`](https://github.com/vjcitn/bst260project-template/reference/gunleg.md)
-  : data from RAND corporation on historical record of state
-  legislatures actions on firearms control
-- [`waterborne`](https://github.com/vjcitn/bst260project-template/reference/waterborne.md)
-  : data from CDC on waterborne and foodborne illness events
+# 
 
 # Articles
 
 ### All vignettes
 
-- [Income Group and Mortality by State in U.S. Adults, NHANES 2021 to
-  2023](https://github.com/vjcitn/bst260project-template/articles/analysis.md):
+- [Income and Hypertension in U.S. Adults, NHANES 2021 to
+  2023](https://kalebbuchmiller.github.io/finalproject/articles/analysis.md):
 - [Containerized
-  NHANES](https://github.com/vjcitn/bst260project-template/articles/epiconnector_docker.md):
-- [Instructions for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/instructions.md):
+  NHANES](https://kalebbuchmiller.github.io/finalproject/articles/epiconnector_docker.md):
 - [Introduction to NHANES, Containerization, and
-  Analysis](https://github.com/vjcitn/bst260project-template/articles/Introduction.md):
-- [proposal](https://github.com/vjcitn/bst260project-template/articles/proposal.md):
-- [Stubs for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/stubs.md):
+  Analysis](https://kalebbuchmiller.github.io/finalproject/articles/Introduction.md):
+- [proposal](https://kalebbuchmiller.github.io/finalproject/articles/proposal.md):

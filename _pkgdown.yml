@@ -1,3 +1,6 @@
 url: https://kalebbuchmiller.github.io/finalproject/
 template:
   bootstrap: 5
+navbar:
+  structure:
+    left: [articles]

@@ -2,15 +2,19 @@
 
 ## Overview
 
-This project shows how to work with the most recent cycle of the
-National Health and Nutrition Examination Survey (NHANES) in R, using a
-containerized environment from the Epiconnector project. It is organized
-as two vignettes. The first covers the environment itself, introducing
-the lay audience to what a container is, how to launch the Epiconnector
-NHANES image, and how to use the nhanesA package inside it to pull and
-process data into a form that is ready for typical EDA. The second uses
-that data to examine the relationship between income group and mortality
-by state in U.S. adults.
+Throughout this project, I will demonstrate how to work with the most
+recent cycle of the National Health and Nutrition Examination Survey
+(NHANES) in R, using a containerized environment from the Epiconnector
+project. It is organized as two vignettes. The first covers the
+environment itself, introducing the lay audience to what a container is,
+how to launch the Epiconnector NHANES image, and how to use the nhanesA
+package inside it to pull and process data into a form that is ready for
+typical EDA. The second uses that data to examine the relationship
+between income and hypertension in U.S. adults, as an additional
+exploration of the relationship as described in literature ([Schultz et
+al. 2018](#ref-Schultz2018)). This analysis will include common
+confounders such as race, sex, age, and race, and mediators such as
+smoking status and BMI.
 
 ## NHANES
 
@@ -42,17 +46,50 @@ not recorded in a previous cycle, and vice versa.
 
 Epiconnector is a resource actively under development to address these
 challenges. It provides a Docker image containing R, RStudio Server, and
-a PostgreSQL database loaded with public NHANES data. Inside the
-container, the “nhanesA” package mentioned above will read from the
-local database instead of the CDC website, without changes to the user’s
-code. This allows for a fixed image of the data.
+a PostgreSQL database loaded with public NHANES data ([Ale et al.
+2025](#ref-Ale2025)). Inside the container, the “nhanesA” package
+mentioned above will read from the local database instead of the CDC
+website, without changes to the user’s code. This allows for a fixed
+image of the data.
 
-The current image (as of 12/18/26) can be found here:
+Here are some specifications for the current image used in this project:
 
-Current image name and tag (last seen:
-epiconnector/nhanes-postgresql:0.14.0; check
-github.com/epiconnector/nhanes-postgres). // Which tables are excluded
-from the database (README lists youth survey, DXA, and some pre-pandemic
-tables)?
+- **Image:** `epiconnector/nhanes-postgresql:0.14.0`
+- **Image digest:**
+  `sha256:18df5684543d864fe26b9d1fd8469247322b1af72cfc24abe5a5c2c16daa89d9`
+- **NHANES snapshot date:** October 13, 2025
+- **Base image:** rocker/tidyverse (Ubuntu, R, RStudio Server,
+  tidyverse)
+- **Software inside the container:** R 4.5.1, nhanesA 1.4.1
+- **Size:** about 5.9 GB to download and 29.4 GB on disk after unpacking
+- **Platform:** linux/amd64 only. Apple Silicon Macs run it through
+  Rosetta emulation, which makes startup slower (several minutes on
+  first launch).
+- **Ports:** 8787 (RStudio Server), 22 (SSH), 5432 (PostgreSQL); only
+  8787 is needed for this project
+- **Most recent cycle:** 2021 to 2023 (table suffix `_L`); the manifest
+  lists 83 public tables for this cycle, including demographics
+  (`DEMO_L`), blood pressure (`BPXO_L`), body measures (`BMX_L`), and
+  cholesterol (`HDL_L`, `TCHOL_L`)
+- **Speed:** `nhanes("DEMO_L")` (11,933 participants, 27 variables)
+  loaded in under 0.2 seconds with no internet connection
 
-## Acknowledgments and references
+| Item                 | Value                                   |
+|----------------------|-----------------------------------------|
+| Docker image         | `epiconnector/nhanes-postgresql:0.14.0` |
+| Image digest         | `sha256:18df5684...daa89d9`             |
+| NHANES snapshot date | 2025-10-13                              |
+| NHANES cycle         | 2021 to 2023 (`_L`)                     |
+| R version            | 4.5.1                                   |
+| nhanesA version      | 1.4.1                                   |
+| Date of analysis     | 2026-12-10                              |
+
+Ale, Laha, Robert Gentleman, Christopher Endres, et al. 2025. “Enhancing
+Statistical Analysis of Real World Data.” *Database : The Journal of
+Biological Databases and Curation* (England) 2025 (January).
+<https://doi.org/10.1093/database/baaf073>.
+
+Schultz, William M., Heval M. Kelli, John C. Lisko, et al. 2018.
+“Socioeconomic Status and Cardiovascular Outcomes: Challenges and
+Interventions.” *Circulation* (United States) 137 (20): 2166–78.
+<https://doi.org/10.1161/CIRCULATIONAHA.117.029652>.
