@@ -1,5 +1,5 @@
 ---
-title: "proposal"
+title: "Proposal"
 format: html
 editor: visual
 ---
