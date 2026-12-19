@@ -1,0 +1,228 @@
+---
+title: "Income and Hypertension in U.S. Adults, NHANES 2021 to 2023"
+author: "Kaleb Buchmiller"
+date: today
+format:
+  html:
+    code-fold: true
+bibliography: [refs.bib, web.bib]
+---
+
+# Abstract
+
+Lower-income Americans live shorter lives than higher-income Americans, and the gap has widened over time [@Chetty2016]. Hypertension is one of the most common and treatable pathways from economic disadvantage to cardiovascular disease and early death [@Schultz2018]. Using the most recent NHANES cycle (2021 to 2023), accessed through the Epiconnector Docker image, this vignette examines whether household income (measured as the ratio of family income to the federal poverty line) is associated with hypertension in U.S. adults. \[RESULTS: one to two sentences with the main estimate, added after the regression step.\] \[CONCLUSION: one sentence.\]
+
+# Objectives
+
+The objective of this analysis is to describe the relationship between income and hypertension in U.S. adults aged 20 and older using NHANES 2021 to 2023. Specifically, I aim to:
+
+1.  Describe the distribution of income and hypertension in the sample.
+2.  Estimate how the probability of hypertension changes with income, before and after adjusting for age, sex, race and ethnicity, and education.
+3.  Identify the main uncertainties in this estimate and what additional data or methods would address them.
+
+This is a cross-sectional, descriptive analysis. It estimates an association, not a causal effect.
+
+# Description of data
+
+| Item | Detail |
+|------------------------------------|------------------------------------|
+| Data source | National Health and Nutrition Examination Survey (NHANES), CDC National Center for Health Statistics |
+| Cycle | 2021 to 2023 (table suffix `_L`) |
+| Access method | nhanesA [@Ale2025] inside the Epiconnector Docker image |
+| Docker image | `epiconnector/nhanes-postgresql:0.14.0` |
+| Image digest | `sha256:18df5684543d...daa89d9` |
+| NHANES snapshot date | 2025-10-13 |
+| R / nhanesA versions | 4.5.1 / 1.4.1 |
+| Date accessed | 2026-12-18 |
+
+## Labels
+
+| Table | Contents | Variables used |
+|------------------------|------------------------|------------------------|
+| `DEMO_L` | Demographics | `SEQN`, `RIDAGEYR`, `RIAGENDR`, `RIDRETH3`, `DMDEDUC2`, `INDFMPIR` |
+| `BPXO_L` | Oscillometric blood pressure | `BPXOSY1`-`BPXOSY3`, `BPXODI1`-`BPXODI3` |
+| `BPQ_L` | Blood pressure questionnaire | `BPQ020`, `BPQ150` |
+
+Tables are linked by the respondent identifier `SEQN`. *This chart was made with the assistance of Claude AI. It is proof-read and accurate.*
+
+**Variable definitions**
+
+- *Income*: family income-to-poverty ratio (`INDFMPIR`), the family's income divided by the federal poverty guideline for its size; note that NHANES top-codes this value at 5, so a value of 5 means "5 or more times the poverty line."
+- *Hypertension:* average systolic blood pressure of 130 mmHg or higher, average diastolic of 80 mmHg or higher, or currently taking prescribed blood pressure medication, following the 2017 ACC/AHA guideline. Blood pressure is the mean of up to three oscillometric readings.
+- *Covariates:* age (years), sex, race and ethnicity (6 categories), and education (5 categories).
+
+The covariates were chosen in accordance with common confounders and mediators of economic status and hypertension [@Brummett2011].
+
+# Loading the data
+
+```{r}
+#| label: load
+#| code-summary: "How to get the NHANES tables"
+library(nhanesA)
+library(dplyr)
+library(knitr)
+dem1 <- nhanes("DEMO_L") |> select(SEQN, RIDAGEYR, RIAGENDR, RIDRETH3, DMDEDUC2, INDFMPIR)
+bp1 <- nhanes("BPXO_L") |>
+  mutate(sbp = rowMeans(across(c(BPXOSY1, BPXOSY2, BPXOSY3)), na.rm = TRUE),
+    dbp = rowMeans(across(c(BPXODI1, BPXODI2, BPXODI3)), na.rm = TRUE),
+    across(c(sbp, dbp), \(x) ifelse(is.nan(x), NA, x))
+  ) |> select(SEQN, sbp, dbp)
+
+
+
+bpq <- nhanes("BPQ_L") |> mutate(bp_med = case_when(
+    BPQ150 =="Yes" ~1,
+    BPQ150 == "No"  ~0,
+    BPQ020 == "No"  ~0,   
+    TRUE            ~NA_real_
+  )) |> select(SEQN, bp_med)
+
+nhanes1 <- dem1 |> left_join(bp1, by = "SEQN") |> left_join(bpq, by = "SEQN") |>
+  mutate(htn = as.integer(sbp >= 130 | dbp >= 80 | bp_med == 1))
+```
+
+I pulled the three tables, averaged the blood pressure readings, and combined them into one dataset by `SEQN`. Keep in mind that participants who were never told they had high blood pressure weren't asked about medication, so I counted them as not taking it rather than as missing.
+
+```{r}
+#| label: sample
+#| code-summary: "Getting a dataset"
+analytic <- nhanes1 |> filter(RIDAGEYR >= 20) |> filter(!is.na(htn), !is.na(INDFMPIR), !is.na(DMDEDUC2), !DMDEDUC2 %in% c("Refused", "Don't know"))
+
+flow <- data.frame(
+  Step = c("All NHANES 2021-2023 participants",
+           "Aged 20 or older",
+           "With hypertension status",
+           "With income and education (our sample)"),
+  N = c(nrow(nhanes1),
+        sum(nhanes1$RIDAGEYR >= 20),
+        sum(nhanes1$RIDAGEYR >= 20 & !is.na(nhanes1$htn)),
+        nrow(analytic))
+)
+flow
+```
+
+The table shows how many participants remained after each step. I limited the sample to adults aged 20 and older, since the education variable is only collected for that age group, and dropped anyone missing hypertension status, income, or education.
+
+# Exploratory data analysis
+
+```{r}
+#| label: income-cat
+#| code-summary: "create income categories"
+analytic$income_cat <- cut(analytic$INDFMPIR, breaks = c(0, 1, 2, 4, Inf),
+  labels = c("Below poverty (<1)", "1 to <2", "2 to <4", "4 or more"),
+  right = FALSE)
+```
+
+I chose to group income into groups with <1 denoting below the poverty line, 1-2 at one to two times the poverty line, two to four times, and four or more times. My regression in the next section will use a continuous ratio.
+
+## Income
+
+```{r}
+#| label: income-summary
+#| code-summary: "distribution"
+summary(analytic$INDFMPIR)
+table(analytic$income_cat)
+round(100* prop.table(table(analytic$income_cat)), 1)
+hist(analytic$INDFMPIR, breaks = 25, main = "Distribution of income-to-poverty ratio",
+     xlab = "Family income / federal poverty line")
+```
+
+The med income to poverty ratio was 2.82 (mean 2.92), and 15.4% of participants lived below the poverty line.
+
+20.6% had incomes one to two times the poverty line, 29.3% had two to four times, and 34.7% had four or more times. Since anyone above 5 is recorded at 5, there's a big spike. At least a quarter of the sample sits at thiss ceiling (the third quartile equals 5).
+
+## Hypertension
+
+```{r}
+#| label: htn-summary
+#| code-summary: "hypertension prevalence and blood pressure"
+table(analytic$htn)
+round(100*mean(analytic$htn), 1)
+summary(analytic$sbp)
+summary(analytic$dbp)
+```
+
+Overall, 3,230 of 5,515 participants (58.6%) met the definition of hypertension. Among participants with blood pressure measurements, mean systolic blood pressure was 123.0 mmHg (median 120.7) and mean diastolic was 74.9 mmHg (median 74.3). 
+
+Blood pressure readings were missing for 413 participants. They're kept as hypertensive since they reported being on medication.
+
+## Hypertension by income
+
+```{r}
+#| label: htn-by-income
+#| code-summary: "hypertension prevalence by income group"
+htn_by_income <- round(100*tapply(analytic$htn, analytic$income_cat, mean), 1)
+htn_by_income
+barplot(htn_by_income,
+        main = "Hypertension prevalence by income group",
+        ylab = "Percent with hypertension", xlab = "Income to poverty ratio",
+        ylim = c(0, 100))
+```
+
+Hypertension prevalence was similar across the three lower income groups (59.5% below poverty, 61.6% at one to two times the poverty line, and 61.0% at two to four times) and lower in the highest income group (54.3% at four or more times the poverty line). This consistency across groups is not what you would expect based on the literature.
+
+## Characteristics by hypertension status
+
+```{r}
+#| label: covariates
+#| code-summary: "covariates by hypertension status"
+
+tapply(analytic$RIDAGEYR, analytic$htn, mean)
+
+
+
+round(100*prop.table(table(analytic$RIAGENDR, analytic$htn), margin= 2), 1)
+round(100*prop.table(table(analytic$RIDRETH3, analytic$htn), margin= 2), 1)
+
+round(100*prop.table(table(analytic$DMDEDUC2, analytic$htn), margin = 2), 1)
+
+
+tapply(analytic$INDFMPIR, analytic$htn, mean)
+```
+
+Participants with hypertension were older on average (60.5 versus 46.6 years) and more likely to be male (47.6% vs 40.8%) or Non-Hispanic Black (14.0% vs 8.4%). They were also less likely to have a college degree (31.3% vs 42.5%) and had a slightly lower mean income/poverty ratio (2.86 vs 3.02).
+
+Because age, sex, race and ethnicity, and education are each related to both income and blood pressure, they could distort the income hypertension relationship [@Schultz2018; @Brummett2011]. These are accounted for in the regression below.
+
+# Regression
+
+I used linear regression with hypertension (0/1) as the outcome. 
+
+$$
+\begin{aligned}
+Y_i = \beta_0 &+ \beta_1 X_{i1} + \beta_2 X_{i2} + \beta_3 I_{i1} \\
+&+ \beta_4 I_{i2} + \beta_5 I_{i3} + \beta_6 I_{i4} + \beta_7 I_{i5} + \beta_8 I_{i6} \\
+&+ \beta_9 I_{i7} + \beta_{10} I_{i8} + \beta_{11} I_{i9} + \beta_{12} I_{i10} + \varepsilon_i
+\end{aligned}
+$$
+
+where $Y_i$ is hypertension (1=yes), $X_{i1}$ is the income/poverty ratio, $X_{i2}$ is age (years), $I_{i1}$ is an indicator for female sex, $I_{i2}$ through $I_{i6}$ are indicators for Other Hispanic, Non-Hispanic White, Non-Hispanic Black, Non-Hispanic Asian, and Other Race including multiracial (reference: Mexican American), $I_{i7}$ through $I_{i10}$ are indicators for 9th to 11th grade, high school graduate or GED, some college or AA degree, and college graduate or above (reference: less than 9th grade), and i = 1...n.
+
+```{r}
+#| label: models
+#| code-summary: "regression models"
+m1<- lm(htn~INDFMPIR, data= analytic)
+m2<- lm(htn~INDFMPIR + RIDAGEYR + RIAGENDR + RIDRETH3 + DMDEDUC2,
+         data = analytic)
+
+round(100*coef(m1)["INDFMPIR"], 2)
+
+round(100*confint(m1)["INDFMPIR", ], 2)
+
+round(100*coef(m2)["INDFMPIR"], 2)
+
+round(100*confint(m2)["INDFMPIR", ], 2)
+summary(m2)
+```
+
+Without adjusting, each one unit increase in the income poverty ratio was associated with a 1.42 percentage point lower probability of hypertension (95% CI -2.21 to -0.64). After adjusting for age, sex, race and ethnicity, and education, the estimate shrank to 0.47 percentage points (95% CI -1.33 to 0.38), and the confidence interval included zero.
+
+Among the covariates, each additional year of age was associated with a 1.16 percentage point higher probability of hypertension. Women had a 6.0 point lower probability than men, Non-Hispanic Black participants had a 16.7 point higher probability than Mexican American participants, and college graduates had a 9.5 point lower probability than those with less than a 9th grade education.
+
+# Interpretation
+
+Every one unit increase in the income/poverty ratio corresponded to a 1.42 percentage point decrease. Across the full range that is a difference of about 7 percentage points. After adjusting for age, sex, race and ethnicity, and education, the estimate fell to 0.47 percentage points, and its confidence interval included zero.
+
+Most of the association can be explained by the covariates. Age was the strongest predictor of hypertension, and education remained associated after adjustment, with college graduates having a 9.5 point lower probability than those with less than a 9th grade education. In this sample, education appears to separate people by hypertension status more clearly than income does, consistent with prior work showing that different dimensions of socioeconomic status relate to blood pressure in different ways [@Brummett2011].
+
+These results are weaker than many earlier studies, which found a consistent income gradient in hypertension [@Leng2015; @Schultz2018]. One reason may be the definition of hypertension. This analysis uses the 2017 ACC/AHA guideline, which lowered the threshold from 140/90 mmHg to 130/80 mmHg [@Whelton2018]. Much of the earlier literature used the 140/90 cutoff. The lower threshold classifies more people as hypertensive at every income level, which could make differences between income groups harder to detect.

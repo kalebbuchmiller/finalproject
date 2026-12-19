@@ -28,3 +28,8 @@ Once I can pull this data, I will specify the unit of
 analysis/population, describe how I’ll handle missingness, and elaborate
 on confounders (although I have a hunch that income could be a
 confounder here).
+
+(Need to include citation (.nbib) files. Convert to bibtex (.bib) file
+in R. conv.R. At the top of the QMD, there should be a bibliography
+field. This allows for the use of tags ex. \[@Adam2016\] to call for the
+correct in text citation.

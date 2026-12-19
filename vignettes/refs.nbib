@@ -1,0 +1,701 @@
+PMID- 41273197
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20251122
+LR  - 20260309
+IS  - 1758-0463 (Electronic)
+IS  - 1758-0463 (Linking)
+VI  - 2025
+DP  - 2025 Jan 18
+TI  - Enhancing statistical analysis of real world data.
+LID - 10.1093/database/baaf073 [doi]
+LID - baaf073
+AB  - The National Health and Nutrition Examination Survey (NHANES) provides extensive 
+      public data on demographics, health, and nutrition, collected in 2-year cycles 
+      since 1999. Although invaluable for epidemiological and health-related research, 
+      the complexity of NHANES data, involving numerous files and disjoint metadata, 
+      makes accessing, managing, and analysing these datasets challenging. This paper 
+      presents a reproducible computational environment built upon Docker containers, 
+      PostgreSQL databases, and R/RStudio, designed to streamline NHANES data 
+      management, facilitate rigorous quality control, and simplify analyses across 
+      multiple survey cycles. We introduce specialized tools, such as the enhanced 
+      nhanesA R package and the phonto R package, to provide fast access to data, to 
+      help manage metadata, and to handle complexities arising from questionnaire 
+      design and cross-cycle data inconsistencies. Furthermore, we describe the 
+      Epiconnector platform, established to foster collaborative sharing of code, 
+      analytical scripts, and best practices, which taken together, can significantly 
+      enhance the reproducibility, extensibility, and robustness of scientific research 
+      using NHANES data.
+CI  - © The Author(s) 2025. Published by Oxford University Press.
+FAU - Ale, Laha
+AU  - Ale L
+AUID- ORCID: 0000-0002-4070-5289
+AD  - School of Computing and Artificial Intelligence, Southwest Jiaotong University, 
+      No. 999, Xi'an Rd, Chengdu, Sichuan, 611756, China.
+FAU - Gentleman, Robert
+AU  - Gentleman R
+AUID- ORCID: 0000-0003-4505-9893
+AD  - Department of Data Science, Dana Farber Cancer Institute, 450 Brookline Avenue, 
+      Boston, MA 02215, United States.
+FAU - Endres, Christopher
+AU  - Endres C
+AD  - The Promenade Dance Studio, Inc., 2605 Lord Baltimore Dr, Windsor Mill, MD 21244, 
+      United States.
+FAU - Pullman, Sam
+AU  - Pullman S
+AD  - Core for Computational Biomedicine, Harvard Medical School, 25 Shattuck Street, 
+      Boston, MA 02115, United States.
+FAU - Palmer, Nathan
+AU  - Palmer N
+AD  - Core for Computational Biomedicine, Harvard Medical School, 25 Shattuck Street, 
+      Boston, MA 02115, United States.
+FAU - Goncalves, Rafael
+AU  - Goncalves R
+AUID- ORCID: 0000-0003-1255-0125
+AD  - Center for Biomedical Informatics Research, Stanford University, 3180 Porter Dr, 
+      Palo Alto, CA 94304, United States.
+FAU - Sarkar, Deepayan
+AU  - Sarkar D
+AUID- ORCID: 0000-0003-4107-1553
+AD  - Statistical Sciences Unit, Indian Statistical Institute, 7 S.J.S. Sansanwal Marg 
+      New Delhi 110016, India.
+LA  - eng
+PT  - Journal Article
+PL  - England
+TA  - Database (Oxford)
+JT  - Database : the journal of biological databases and curation
+JID - 101517697
+SB  - IM
+MH  - Humans
+MH  - *Nutrition Surveys
+MH  - *Software
+MH  - *Databases, Factual
+MH  - Data Interpretation, Statistical
+PMC - PMC12639243
+COIS- R.G. consults broadly in the pharmaceutical and biotech industries. He owns 
+      shares or options in a number of publicly traded and private companies.
+EDAT- 2025/11/22 06:28
+MHDA- 2025/11/22 06:29
+PMCR- 2025/11/22
+CRDT- 2025/11/22 04:43
+PHST- 2025/05/28 00:00 [received]
+PHST- 2025/10/02 00:00 [revised]
+PHST- 2025/10/03 00:00 [accepted]
+PHST- 2025/11/22 06:29 [medline]
+PHST- 2025/11/22 06:28 [pubmed]
+PHST- 2025/11/22 04:43 [entrez]
+PHST- 2025/11/22 00:00 [pmc-release]
+AID - 8340171 [pii]
+AID - baaf073 [pii]
+AID - 10.1093/database/baaf073 [doi]
+PST - ppublish
+SO  - Database (Oxford). 2025 Jan 18;2025:baaf073. doi: 10.1093/database/baaf073.
+
+PMID- 27063997
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20160509
+LR  - 20220408
+IS  - 1538-3598 (Electronic)
+IS  - 0098-7484 (Print)
+IS  - 0098-7484 (Linking)
+VI  - 315
+IP  - 16
+DP  - 2016 Apr 26
+TI  - The Association Between Income and Life Expectancy in the United States, 
+      2001-2014.
+PG  - 1750-66
+LID - 10.1001/jama.2016.4226 [doi]
+AB  - IMPORTANCE: The relationship between income and life expectancy is well 
+      established but remains poorly understood. OBJECTIVES: To measure the level, time 
+      trend, and geographic variability in the association between income and life 
+      expectancy and to identify factors related to small area variation. DESIGN AND 
+      SETTING: Income data for the US population were obtained from 1.4 billion 
+      deidentified tax records between 1999 and 2014. Mortality data were obtained from 
+      Social Security Administration death records. These data were used to estimate 
+      race- and ethnicity-adjusted life expectancy at 40 years of age by household 
+      income percentile, sex, and geographic area, and to evaluate factors associated 
+      with differences in life expectancy. EXPOSURE: Pretax household earnings as a 
+      measure of income. MAIN OUTCOMES AND MEASURES: Relationship between income and 
+      life expectancy; trends in life expectancy by income group; geographic variation 
+      in life expectancy levels and trends by income group; and factors associated with 
+      differences in life expectancy across areas. RESULTS: The sample consisted of 
+      1,408,287,218 person-year observations for individuals aged 40 to 76 years (mean 
+      age, 53.0 years; median household earnings among working individuals, $61,175 per 
+      year). There were 4,114,380 deaths among men (mortality rate, 596.3 per 100,000) 
+      and 2,694,808 deaths among women (mortality rate, 375.1 per 100,000). The 
+      analysis yielded 4 results. First, higher income was associated with greater 
+      longevity throughout the income distribution. The gap in life expectancy between 
+      the richest 1% and poorest 1% of individuals was 14.6 years (95% CI, 14.4 to 14.8 
+      years) for men and 10.1 years (95% CI, 9.9 to 10.3 years) for women. Second, 
+      inequality in life expectancy increased over time. Between 2001 and 2014, life 
+      expectancy increased by 2.34 years for men and 2.91 years for women in the top 5% 
+      of the income distribution, but by only 0.32 years for men and 0.04 years for 
+      women in the bottom 5% (P < .001 for the differences for both sexes). Third, life 
+      expectancy for low-income individuals varied substantially across local areas. In 
+      the bottom income quartile, life expectancy differed by approximately 4.5 years 
+      between areas with the highest and lowest longevity. Changes in life expectancy 
+      between 2001 and 2014 ranged from gains of more than 4 years to losses of more 
+      than 2 years across areas. Fourth, geographic differences in life expectancy for 
+      individuals in the lowest income quartile were significantly correlated with 
+      health behaviors such as smoking (r = -0.69, P < .001), but were not 
+      significantly correlated with access to medical care, physical environmental 
+      factors, income inequality, or labor market conditions. Life expectancy for 
+      low-income individuals was positively correlated with the local area fraction of 
+      immigrants (r = 0.72, P < .001), fraction of college graduates (r = 0.42, 
+      P < .001), and government expenditures (r = 0.57, P < .001). CONCLUSIONS AND 
+      RELEVANCE: In the United States between 2001 and 2014, higher income was 
+      associated with greater longevity, and differences in life expectancy across 
+      income groups increased over time. However, the association between life 
+      expectancy and income varied substantially across areas; differences in longevity 
+      across income groups decreased in some areas and increased in others. The 
+      differences in life expectancy were correlated with health behaviors and local 
+      area characteristics.
+FAU - Chetty, Raj
+AU  - Chetty R
+AD  - Department of Economics, Stanford University, Stanford, California.
+FAU - Stepner, Michael
+AU  - Stepner M
+AD  - Department of Economics, Massachusetts Institute of Technology, Cambridge, 
+      Massachusetts.
+FAU - Abraham, Sarah
+AU  - Abraham S
+AD  - Department of Economics, Massachusetts Institute of Technology, Cambridge, 
+      Massachusetts.
+FAU - Lin, Shelby
+AU  - Lin S
+AD  - McKinsey and Company, New York, New York.
+FAU - Scuderi, Benjamin
+AU  - Scuderi B
+AD  - Department of Economics, Harvard University, Cambridge, Massachusetts.
+FAU - Turner, Nicholas
+AU  - Turner N
+AD  - Office of Tax Analysis, US Treasury, Washington, DC.
+FAU - Bergeron, Augustin
+AU  - Bergeron A
+AD  - Department of Economics, Harvard University, Cambridge, Massachusetts.
+FAU - Cutler, David
+AU  - Cutler D
+AD  - Department of Economics, Harvard University, Cambridge, Massachusetts.
+LA  - eng
+GR  - P01 AG005842/AG/NIA NIH HHS/United States
+GR  - P01AG005842/AG/NIA NIH HHS/United States
+PT  - Journal Article
+PT  - Research Support, N.I.H., Extramural
+PT  - Research Support, Non-U.S. Gov't
+PT  - Research Support, U.S. Gov't, Non-P.H.S.
+PL  - United States
+TA  - JAMA
+JT  - JAMA
+JID - 7501160
+SB  - IM
+CIN - JAMA. 2016 Apr 26;315(16):1703-5. doi: 10.1001/jama.2016.4072. PMID: 27063421
+CIN - JAMA. 2016 Apr 26;315(16):1706-8. doi: 10.1001/jama.2016.4263. PMID: 27063639
+CIN - JAMA. 2016 Apr 26;315(16):1709-10. doi: 10.1001/jama.2016.4729. PMID: 27063840
+CIN - JAMA. 2016 Aug 23-30;316(8):880. doi: 10.1001/jama.2016.9376. PMID: 27552625
+CIN - JAMA. 2016 Aug 23-30;316(8):880-1. doi: 10.1001/jama.2016.9379. PMID: 27552626
+CIN - Am J Kidney Dis. 2016 Nov;68(5):674-676. doi: 10.1053/j.ajkd.2016.07.004. PMID: 
+      27772630
+EIN - JAMA. 2017 Jan 3;317(1):90. doi: 10.1001/jama.2016.18691. PMID: 28030679
+MH  - Age Factors
+MH  - Aged
+MH  - Educational Status
+MH  - Emigrants and Immigrants/statistics & numerical data
+MH  - Employment/statistics & numerical data
+MH  - Environment
+MH  - Female
+MH  - Health Services Accessibility
+MH  - Humans
+MH  - *Income
+MH  - Life Expectancy/*trends
+MH  - Longevity
+MH  - Male
+MH  - Middle Aged
+MH  - Mortality/trends
+MH  - Poverty/statistics & numerical data/trends
+MH  - Sex Factors
+MH  - Sex Ratio
+MH  - Socioeconomic Factors
+MH  - Time Factors
+MH  - United States/ethnology
+PMC - PMC4866586
+MID - NIHMS783419
+COIS- Conflict of Interest Disclosures: The authors have completed and submitted the 
+      ICMJE Form for Disclosure of Potential Conflicts of Interest. Dr Cutler reported 
+      being on the academic and policy advisory board for Kyruss Inc and receiving a 
+      small amount of stock for doing so (Kyruss Inc provides software solutions to 
+      help provider organizations match patients to health care providers, improve the 
+      quality of referral and appointment scheduling processes, and optimize health 
+      care provider capacity); having nonpaid positions at the Institute of Medicine, 
+      Alliance for Aging Research, National Bureau of Economic Research, Aging, Health 
+      Care, Public Economics, and Productivity programs, Employee Benefit Research 
+      Institute, National Academy of Social Insurance, Institute for Research on 
+      Poverty, Center for American Progress, and Center for Healthcare Transparency; 
+      receiving grants from the National Institutes of Health; and receiving personal 
+      fees from Novartis Princeton, MedForce, Veterans Health Administration, 
+      International Monetary Fund, National Council and Community Behavioral 
+      Healthcare, Delaware Health Sciences Alliance, Dartmouth College, Healthcare 
+      Financial Management Association, New York City Health and Hospitals Corporation, 
+      Robert W. Baird & Co, Healthcare Billing and Management Association, Cadence 
+      Health, Pompeu Fabra University, Aon Hewitt, American Health Lawyers Association, 
+      Parenteral Drug Association, UBS, Aetna, Toshiba, Ernst and Young, Yale 
+      University, Bank of America Webinar, and New York University. No other 
+      disclosures were reported.
+EDAT- 2016/04/12 06:00
+MHDA- 2016/05/10 06:00
+PMCR- 2016/05/13
+CRDT- 2016/04/12 06:00
+PHST- 2016/04/12 06:00 [entrez]
+PHST- 2016/04/12 06:00 [pubmed]
+PHST- 2016/05/10 06:00 [medline]
+PHST- 2016/05/13 00:00 [pmc-release]
+AID - 2513561 [pii]
+AID - 10.1001/jama.2016.4226 [doi]
+PST - ppublish
+SO  - JAMA. 2016 Apr 26;315(16):1750-66. doi: 10.1001/jama.2016.4226.
+
+PMID- 29760227
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20190624
+LR  - 20261108
+IS  - 1524-4539 (Electronic)
+IS  - 0009-7322 (Print)
+IS  - 0009-7322 (Linking)
+VI  - 137
+IP  - 20
+DP  - 2018 May 15
+TI  - Socioeconomic Status and Cardiovascular Outcomes: Challenges and Interventions.
+PG  - 2166-2178
+LID - 10.1161/CIRCULATIONAHA.117.029652 [doi]
+AB  - Socioeconomic status (SES) has a measurable and significant effect on 
+      cardiovascular health. Biological, behavioral, and psychosocial risk factors 
+      prevalent in disadvantaged individuals accentuate the link between SES and 
+      cardiovascular disease (CVD). Four measures have been consistently associated 
+      with CVD in high-income countries: income level, educational attainment, 
+      employment status, and neighborhood socioeconomic factors. In addition, 
+      disparities based on sex have been shown in several studies. Interventions 
+      targeting patients with low SES have predominantly focused on modification of 
+      traditional CVD risk factors. Promising approaches are emerging that can be 
+      implemented on an individual, community, or population basis to reduce 
+      disparities in outcomes. Structured physical activity has demonstrated 
+      effectiveness in low-SES populations, and geomapping may be used to identify 
+      targets for large-scale programs. Task shifting, the redistribution of healthcare 
+      management from physician to nonphysician providers in an effort to improve 
+      access to health care, may have a role in select areas. Integration of SES into 
+      the traditional CVD risk prediction models may allow improved management of 
+      individuals with high risk, but cultural and regional differences in SES make 
+      generalized implementation challenging. Future research is required to better 
+      understand the underlying mechanisms of CVD risk that affect individuals of low 
+      SES and to determine effective interventions for patients with high risk. We 
+      review the current state of knowledge on the impact of SES on the incidence, 
+      treatment, and outcomes of CVD in high-income societies and suggest future 
+      research directions aimed at the elimination of these adverse factors, and the 
+      integration of measures of SES into the customization of cardiovascular 
+      treatment.
+CI  - © 2018 American Heart Association, Inc.
+FAU - Schultz, William M
+AU  - Schultz WM
+AD  - Department of Medicine (W.M.S., J.C.L., T.V.).
+FAU - Kelli, Heval M
+AU  - Kelli HM
+AD  - Emory Clinical Cardiovascular Research Institute (H.M.K., J.S., P.S., A.A.Q., 
+      L.S.S.), Emory University School of Medicine, Atlanta, GA.
+FAU - Lisko, John C
+AU  - Lisko JC
+AD  - Department of Medicine (W.M.S., J.C.L., T.V.).
+FAU - Varghese, Tina
+AU  - Varghese T
+AD  - Department of Medicine (W.M.S., J.C.L., T.V.).
+FAU - Shen, Jia
+AU  - Shen J
+AD  - Emory Clinical Cardiovascular Research Institute (H.M.K., J.S., P.S., A.A.Q., 
+      L.S.S.), Emory University School of Medicine, Atlanta, GA.
+FAU - Sandesara, Pratik
+AU  - Sandesara P
+AD  - Emory Clinical Cardiovascular Research Institute (H.M.K., J.S., P.S., A.A.Q., 
+      L.S.S.), Emory University School of Medicine, Atlanta, GA.
+FAU - Quyyumi, Arshed A
+AU  - Quyyumi AA
+AD  - Emory Clinical Cardiovascular Research Institute (H.M.K., J.S., P.S., A.A.Q., 
+      L.S.S.), Emory University School of Medicine, Atlanta, GA.
+FAU - Taylor, Herman A
+AU  - Taylor HA
+AD  - Morehouse School of Medicine, Atlanta, GA (H.A.T.).
+FAU - Gulati, Martha
+AU  - Gulati M
+AD  - University of Arizona-Phoenix College of Medicine (M.G.).
+FAU - Harold, John G
+AU  - Harold JG
+AD  - Cedars-Sinai Heart Institute, Cedars-Sinai Medical Center, Los Angeles, CA 
+      (J.G.H.).
+FAU - Mieres, Jennifer H
+AU  - Mieres JH
+AD  - Hofstra Northwell School of Medicine, Hempstead, NY (J.H.M.).
+FAU - Ferdinand, Keith C
+AU  - Ferdinand KC
+AD  - Tulane University School of Medicine, New Orleans, LA (K.C.F.).
+FAU - Mensah, George A
+AU  - Mensah GA
+AD  - Center for Translation Research and Implementation Science, National Heart, Lung, 
+      and Blood Institute, National Institutes of Health, Bethesda, MD (G.A.M.).
+FAU - Sperling, Laurence S
+AU  - Sperling LS
+AD  - Emory Clinical Cardiovascular Research Institute (H.M.K., J.S., P.S., A.A.Q., 
+      L.S.S.), Emory University School of Medicine, Atlanta, GA lsperli@emory.edu.
+LA  - eng
+GR  - R01 HL089650/HL/NHLBI NIH HHS/United States
+GR  - P30 DK111024/DK/NIDDK NIH HHS/United States
+GR  - R01 NS064162/NS/NINDS NIH HHS/United States
+GR  - T32 HL130025/HL/NHLBI NIH HHS/United States
+GR  - P01 HL086773/HL/NHLBI NIH HHS/United States
+GR  - Z99 HL999999/ImNIH/Intramural NIH HHS/United States
+GR  - RF1 AG051633/AG/NIA NIH HHS/United States
+GR  - DP3 DK094346/DK/NIDDK NIH HHS/United States
+GR  - R61 HL138657/HL/NHLBI NIH HHS/United States
+GR  - U10 HL110302/HL/NHLBI NIH HHS/United States
+GR  - P20 HL113451/HL/NHLBI NIH HHS/United States
+GR  - P01 HL101398/HL/NHLBI NIH HHS/United States
+PT  - Journal Article
+PT  - Research Support, N.I.H., Extramural
+PT  - Research Support, Non-U.S. Gov't
+PT  - Review
+PL  - United States
+TA  - Circulation
+JT  - Circulation
+JID - 0147763
+SB  - IM
+MH  - Cardiovascular Diseases/epidemiology/*pathology/psychology
+MH  - Educational Status
+MH  - Exercise
+MH  - Health Behavior
+MH  - Humans
+MH  - Income
+MH  - Risk Factors
+MH  - *Social Class
+PMC - PMC5958918
+MID - NIHMS952202
+OTO - NOTNLM
+OT  - cardiovascular diseases
+OT  - epidemiology
+OT  - risk factors
+OT  - social class
+OT  - social determinants of health
+COIS- Disclosures The authors have no financial conflicts of interest to disclose.
+EDAT- 2018/05/16 06:00
+MHDA- 2019/06/25 06:00
+PMCR- 2019/05/15
+CRDT- 2018/05/16 06:00
+PHST- 2018/05/16 06:00 [entrez]
+PHST- 2018/05/16 06:00 [pubmed]
+PHST- 2019/06/25 06:00 [medline]
+PHST- 2019/05/15 00:00 [pmc-release]
+AID - CIRCULATIONAHA.117.029652 [pii]
+AID - 10.1161/CIRCULATIONAHA.117.029652 [doi]
+PST - ppublish
+SO  - Circulation. 2018 May 15;137(20):2166-2178. doi: 
+      10.1161/CIRCULATIONAHA.117.029652.
+
+PMID- 21730296
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20110928
+LR  - 20250608
+IS  - 1524-4563 (Electronic)
+IS  - 0194-911X (Print)
+IS  - 0194-911X (Linking)
+VI  - 58
+IP  - 2
+DP  - 2011 Aug
+TI  - Systolic blood pressure, socioeconomic status, and biobehavioral risk factors in 
+      a nationally representative US young adult sample.
+PG  - 161-6
+LID - 10.1161/HYPERTENSIONAHA.111.171272 [doi]
+AB  - In the National Longitudinal Study of Adolescent Health, a US longitudinal study 
+      of >15 000 young adults, we examined the extent to which socioeconomic status is 
+      linked to systolic blood pressure (SBP) and whether biobehavioral risk factors 
+      mediate the association. More than 62% of the participants had SBP >120 mm Hg and 
+      12% had SBP >140 mm Hg. More than 66% were classified as at least overweight 
+      (body mass index >25 kg/m(2)), with >36% meeting criteria for at least class I 
+      obesity (body mass index >30 kg/m(2)). Multivariate models showed that higher 
+      household income and being married were independently associated with lower SBP. 
+      Higher body mass index, greater waist circumference, smoking, and higher alcohol 
+      intake were each independently associated with higher SBP. Meditational analyses 
+      suggested that higher education level was associated with lower SBP by way of 
+      lower body mass, smaller waist circumference, and lower resting heart rate. When 
+      these indirect effects were accounted for, education was not significantly 
+      associated with SBP. In contrast, household income remained associated with SBP 
+      even with control for all of the covariates. Results reinforce current public 
+      health concerns about rates of obesity and high blood pressure among young adults 
+      and suggest that disparities in education level and household income may play an 
+      important role in the observed decrements in health. Identifying modifiable 
+      mechanisms that link socioeconomic status to SBP using data from a large 
+      representative sample may improve risk stratification and guide the development 
+      of effective interventions.
+FAU - Brummett, Beverly H
+AU  - Brummett BH
+AD  - Department of Psychiatry and Behavioral Sciences, Duke University Medical Center, 
+      Box 2969, Durham, NC 27710, USA. brummett@duke.edu
+FAU - Babyak, Michael A
+AU  - Babyak MA
+FAU - Siegler, Ilene C
+AU  - Siegler IC
+FAU - Shanahan, Michael
+AU  - Shanahan M
+FAU - Harris, Kathleen Mullan
+AU  - Harris KM
+FAU - Elder, Glen H
+AU  - Elder GH
+FAU - Williams, Redford B
+AU  - Williams RB
+LA  - eng
+GR  - P01 HD031921/HD/NICHD NIH HHS/United States
+GR  - P01 HL036587/HL/NHLBI NIH HHS/United States
+GR  - P01 HL36587/HL/NHLBI NIH HHS/United States
+GR  - P01 HD31921/HD/NICHD NIH HHS/United States
+GR  - R24 HD050924/HD/NICHD NIH HHS/United States
+PT  - Journal Article
+PT  - Research Support, N.I.H., Extramural
+DEP - 20110705
+PL  - United States
+TA  - Hypertension
+JT  - Hypertension (Dallas, Tex. : 1979)
+JID - 7906255
+SB  - IM
+CIN - Hypertension. 2011 Aug;58(2):140-1. doi: 10.1161/HYPERTENSIONAHA.111.175984. 
+      PMID: 21730293
+MH  - Adolescent
+MH  - Adult
+MH  - Alcohol Drinking
+MH  - Blood Pressure/*physiology
+MH  - Body Mass Index
+MH  - Cardiovascular Diseases/etiology
+MH  - Female
+MH  - Health Status Disparities
+MH  - Humans
+MH  - Hypertension/*epidemiology/physiopathology
+MH  - Longitudinal Studies
+MH  - Male
+MH  - Obesity/*epidemiology/physiopathology
+MH  - Prevalence
+MH  - Risk Factors
+MH  - Smoking
+MH  - *Social Class
+MH  - Socioeconomic Factors
+PMC - PMC3160108
+MID - NIHMS310870
+EDAT- 2011/07/07 06:00
+MHDA- 2011/09/29 06:00
+PMCR- 2012/08/01
+CRDT- 2011/07/07 06:00
+PHST- 2011/07/07 06:00 [entrez]
+PHST- 2011/07/07 06:00 [pubmed]
+PHST- 2011/09/29 06:00 [medline]
+PHST- 2012/08/01 00:00 [pmc-release]
+AID - HYPERTENSIONAHA.111.171272 [pii]
+AID - 10.1161/HYPERTENSIONAHA.111.171272 [doi]
+PST - ppublish
+SO  - Hypertension. 2011 Aug;58(2):161-6. doi: 10.1161/HYPERTENSIONAHA.111.171272. Epub 
+      2011 Jul 5.
+
+PMID- 29133356
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20190228
+LR  - 20221005
+IS  - 1524-4563 (Electronic)
+IS  - 0194-911X (Linking)
+VI  - 71
+IP  - 6
+DP  - 2018 Jun
+TI  - 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the 
+      Prevention, Detection, Evaluation, and Management of High Blood Pressure in 
+      Adults: A Report of the American College of Cardiology/American Heart Association 
+      Task Force on Clinical Practice Guidelines.
+PG  - e13-e115
+LID - 10.1161/HYP.0000000000000065 [doi]
+FAU - Whelton, Paul K
+AU  - Whelton PK
+FAU - Carey, Robert M
+AU  - Carey RM
+FAU - Aronow, Wilbert S
+AU  - Aronow WS
+FAU - Casey, Donald E Jr
+AU  - Casey DE Jr
+FAU - Collins, Karen J
+AU  - Collins KJ
+FAU - Dennison Himmelfarb, Cheryl
+AU  - Dennison Himmelfarb C
+FAU - DePalma, Sondra M
+AU  - DePalma SM
+FAU - Gidding, Samuel
+AU  - Gidding S
+FAU - Jamerson, Kenneth A
+AU  - Jamerson KA
+FAU - Jones, Daniel W
+AU  - Jones DW
+FAU - MacLaughlin, Eric J
+AU  - MacLaughlin EJ
+FAU - Muntner, Paul
+AU  - Muntner P
+FAU - Ovbiagele, Bruce
+AU  - Ovbiagele B
+FAU - Smith, Sidney C Jr
+AU  - Smith SC Jr
+FAU - Spencer, Crystal C
+AU  - Spencer CC
+FAU - Stafford, Randall S
+AU  - Stafford RS
+FAU - Taler, Sandra J
+AU  - Taler SJ
+FAU - Thomas, Randal J
+AU  - Thomas RJ
+FAU - Williams, Kim A Sr
+AU  - Williams KA Sr
+FAU - Williamson, Jeff D
+AU  - Williamson JD
+FAU - Wright, Jackson T Jr
+AU  - Wright JT Jr
+LA  - eng
+PT  - Journal Article
+PT  - Review
+DEP - 20171113
+PL  - United States
+TA  - Hypertension
+JT  - Hypertension (Dallas, Tex. : 1979)
+JID - 7906255
+SB  - IM
+CIN - Hypertension. 2018 Jun;71(6):962. doi: 10.1161/HYPERTENSIONAHA.117.10427. PMID: 
+      29133353
+CIN - Ann Intern Med. 2018 Mar 6;168(5):359-360. doi: 10.7326/M18-0025. PMID: 29357396
+CIN - Hypertension. 2018 Jun;71(6):985-987. doi: 10.1161/HYPERTENSIONAHA.118.11280. 
+      PMID: 29686002
+CIN - Hypertension. 2018 Jun;71(6):969-971. doi: 10.1161/HYPERTENSIONAHA.118.11036. 
+      PMID: 29686003
+CIN - Hypertension. 2018 Jun;71(6):972-975. doi: 10.1161/HYPERTENSIONAHA.118.11026. 
+      PMID: 29686006
+CIN - Hypertension. 2018 Jun;71(6):963-965. doi: 10.1161/HYPERTENSIONAHA.118.10853. 
+      PMID: 29686007
+CIN - Hypertension. 2018 Jun;71(6):979-984. doi: 10.1161/HYPERTENSIONAHA.118.11203. 
+      PMID: 29686008
+CIN - Hypertension. 2018 Jun;71(6):976-978. doi: 10.1161/HYPERTENSIONAHA.117.10772. 
+      PMID: 29686013
+CIN - Hypertension. 2018 Jun;71(6):988-989. doi: 10.1161/HYPERTENSIONAHA.118.11297. 
+      PMID: 29686014
+CIN - Hypertension. 2018 Jun;71(6):966-968. doi: 10.1161/HYPERTENSIONAHA.118.10815. 
+      PMID: 29686019
+EIN - Hypertension. 2018 Jun;71(6):e140-e144. doi: 10.1161/HYP.0000000000000076. PMID: 
+      29743247
+CIN - Ann Transl Med. 2018 Aug;6(15):294. doi: 10.21037/atm.2018.07.21. PMID: 30211182
+CIN - J Hum Hypertens. 2022 Jul;36(7):589-590. doi: 10.1038/s41371-022-00664-2. PMID: 
+      35220410
+MH  - Adult
+MH  - *American Heart Association
+MH  - Blood Pressure/*physiology
+MH  - *Disease Management
+MH  - Humans
+MH  - *Hypertension/diagnosis/physiopathology/prevention & control
+MH  - *Practice Guidelines as Topic
+MH  - United States
+OTO - NOTNLM
+OT  - AHA Scientific Statements
+OT  - ambulatory care
+OT  - antihypertensive agents
+OT  - behavior modification
+OT  - blood pressure
+OT  - chronic kidney disease
+OT  - diabetes
+OT  - hypertension
+OT  - hypertension emergency
+OT  - lifestyle measures
+OT  - measurement
+OT  - nonpharmacologic treatment
+OT  - resistant hypertension
+OT  - risk reduction
+OT  - secondary hypertension
+OT  - systems of care
+OT  - treatment adherence
+OT  - treatment outcomes
+EDAT- 2017/11/15 06:00
+MHDA- 2019/03/01 06:00
+CRDT- 2017/11/15 06:00
+PHST- 2017/11/15 06:00 [pubmed]
+PHST- 2019/03/01 06:00 [medline]
+PHST- 2017/11/15 06:00 [entrez]
+AID - HYP.0000000000000065 [pii]
+AID - 10.1161/HYP.0000000000000065 [doi]
+PST - ppublish
+SO  - Hypertension. 2018 Jun;71(6):e13-e115. doi: 10.1161/HYP.0000000000000065. Epub 
+      2017 Nov 13.
+
+PMID- 25479029
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20160401
+LR  - 20220409
+IS  - 1473-5598 (Electronic)
+IS  - 0263-6352 (Linking)
+VI  - 33
+IP  - 2
+DP  - 2015 Feb
+TI  - Socioeconomic status and hypertension: a meta-analysis.
+PG  - 221-9
+LID - 10.1097/HJH.0000000000000428 [doi]
+AB  - BACKGROUND: The relationship between socioeconomic status (SES) and hypertension 
+      has been studied in a number of reviews. However, the impact of SES on 
+      hypertension has been reported in several studies with conflicting results. 
+      METHODS: A systematic search was performed in PubMed, Proquest and Cochrane 
+      databases for observational studies on hypertension prevalence and SES, published 
+      in English, until March 2014. Hypertension was defined as a mean SBP of at least 
+      140 mmHg or a DBP of at least 90 mmHg, or use of antihypertensive medication. The 
+      inverse variance method with a random-effects model was used to pool the risk 
+      estimates from the individual studies. Data abstraction was conducted 
+      independently by two authors. RESULTS: Among the 2404 references, 51 studies 
+      fulfilled the inclusion criteria. An overall increased risk of hypertension among 
+      the lowest SES was found for all three indicators: income [pooled odds ratio (OR) 
+      1.19, 95% confidence interval (CI) 0.96-1.48], occupation (pooled OR 1.31, 95% CI 
+      1.04-1.64) and education (pooled OR 2.02, 95% CI 1.55-2.63). The associations 
+      were significant in high-income countries, and the increased risk of hypertension 
+      for the lowest categories of all SES indicators was most evident for women, 
+      whereas men revealed less consistent associations. CONCLUSION: Low SES is 
+      associated with higher blood pressure, and this association is particularly 
+      evident in the level of education. It is important to identify and monitor 
+      hypertension to reduce the risk of this disease among the most vulnerable groups 
+      in different countries and among different societies.
+FAU - Leng, Bing
+AU  - Leng B
+AD  - Epidemiology, Public Health and Management Department, Chongqing Medical 
+      University, Chongqing, China *Bing Leng and Yana Jin contributed equally to the 
+      writing of this article.
+FAU - Jin, Yana
+AU  - Jin Y
+FAU - Li, Ge
+AU  - Li G
+FAU - Chen, Ling
+AU  - Chen L
+FAU - Jin, Nan
+AU  - Jin N
+LA  - eng
+PT  - Journal Article
+PT  - Meta-Analysis
+PL  - Netherlands
+TA  - J Hypertens
+JT  - Journal of hypertension
+JID - 8306882
+SB  - IM
+MH  - Blood Pressure
+MH  - Humans
+MH  - Hypertension/*epidemiology
+MH  - Income
+MH  - Risk
+MH  - Social Class
+MH  - Socioeconomic Factors
+EDAT- 2014/12/06 06:00
+MHDA- 2016/04/02 06:00
+CRDT- 2014/12/06 06:00
+PHST- 2014/12/06 06:00 [entrez]
+PHST- 2014/12/06 06:00 [pubmed]
+PHST- 2016/04/02 06:00 [medline]
+AID - 10.1097/HJH.0000000000000428 [doi]
+PST - ppublish
+SO  - J Hypertens. 2015 Feb;33(2):221-9. doi: 10.1097/HJH.0000000000000428.
