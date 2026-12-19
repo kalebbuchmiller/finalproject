@@ -531,7 +531,7 @@ earlier literature used the 140/90 cutoff. The lower threshold
 classifies more people as hypertensive at every income level, which
 could make differences between income groups harder to detect.
 
-### References
+## References
 
 Ale, Laha, Robert Gentleman, Christopher Endres, et al. 2025. “Enhancing
 Statistical Analysis of Real World Data.” *Database : The Journal of

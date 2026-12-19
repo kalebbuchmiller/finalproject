@@ -162,7 +162,7 @@ which added additional context that is useful for those new to
 containerization. It is proof-read and provides an accurate
 representation of the necessary steps.*
 
-### References
+## References
 
 Docker Inc. 2025. *What Is a Container?*
 <https://www.docker.com/resources/what-container/>.

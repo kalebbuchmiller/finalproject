@@ -217,4 +217,8 @@ Most of the association can be explained by the covariates. Age was the stronges
 
 These results are weaker than many earlier studies, which found a consistent income gradient in hypertension [@Leng2015; @Schultz2018]. One reason may be the definition of hypertension. This analysis uses the 2017 ACC/AHA guideline, which lowered the threshold from 140/90 mmHg to 130/80 mmHg [@Whelton2018]. Much of the earlier literature used the 140/90 cutoff. The lower threshold classifies more people as hypertensive at every income level, which could make differences between income groups harder to detect.
 
+# Limitations and paths forward
+
+This analysis has several limitations. Because NHANES is cross sectional, it cannot show whether low income leads to hypertension or the reverse. The models do not use survey weights, so the results describe this sample rather than the U.S. population. Income has five times the poverty line, which hides differences among higher income adults, and results may differ under the older 140/90 mmHg definition of hypertension [@Whelton2018]. Finally, because education is closely tied to income, adjusting for it may absorb part of the income effect. Future work could refit the models with survey weights, compare results across hypertension definitions, and test whether the association changes when education is removed from the model.
+
 # References
