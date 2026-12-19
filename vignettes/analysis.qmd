@@ -216,3 +216,5 @@ Every one unit increase in the income/poverty ratio corresponded to a 1.42 perce
 Most of the association can be explained by the covariates. Age was the strongest predictor of hypertension, and education remained associated after adjustment, with college graduates having a 9.5 point lower probability than those with less than a 9th grade education. In this sample, education appears to separate people by hypertension status more clearly than income does, consistent with prior work showing that different dimensions of socioeconomic status relate to blood pressure in different ways [@Brummett2011].
 
 These results are weaker than many earlier studies, which found a consistent income gradient in hypertension [@Leng2015; @Schultz2018]. One reason may be the definition of hypertension. This analysis uses the 2017 ACC/AHA guideline, which lowered the threshold from 140/90 mmHg to 130/80 mmHg [@Whelton2018]. Much of the earlier literature used the 140/90 cutoff. The lower threshold classifies more people as hypertensive at every income level, which could make differences between income groups harder to detect.
+
+## References
