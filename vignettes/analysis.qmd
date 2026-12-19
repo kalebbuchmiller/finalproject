@@ -10,17 +10,7 @@ bibliography: [refs.bib, web.bib]
 
 # Abstract
 
-Lower-income Americans live shorter lives than higher-income Americans, and the gap has widened over time [@Chetty2016]. Hypertension is one of the most common and treatable pathways from economic disadvantage to cardiovascular disease and early death [@Schultz2018]. Using the most recent NHANES cycle (2021 to 2023), accessed through the Epiconnector Docker image, this vignette examines whether household income (measured as the ratio of family income to the federal poverty line) is associated with hypertension in U.S. adults. \[RESULTS: one to two sentences with the main estimate, added after the regression step.\] \[CONCLUSION: one sentence.\]
-
-# Objectives
-
-The objective of this analysis is to describe the relationship between income and hypertension in U.S. adults aged 20 and older using NHANES 2021 to 2023. Specifically, I aim to:
-
-1.  Describe the distribution of income and hypertension in the sample.
-2.  Estimate how the probability of hypertension changes with income, before and after adjusting for age, sex, race and ethnicity, and education.
-3.  Identify the main uncertainties in this estimate and what additional data or methods would address them.
-
-This is a cross-sectional, descriptive analysis. It estimates an association, not a causal effect.
+Lower income Americans live shorter lives than higher-income Americans, and the gap has widened over time [@Chetty2016]. Hypertension is one of the most common and treatable pathways from economic disadvantage to cardiovascular disease and early death [@Schultz2018]. Using the most recent NHANES cycle (2021 to 2023), accessed through the Epiconnector Docker image, this vignette examines whether household income (measured as the ratio of family income to the federal poverty line) is associated with hypertension in U.S. adults. Each one unit increase in the income to poverty ratio was associated with a 1.4 percentage point lower probability of hypertension, but after adjusting for age, sex, race and ethnicity, and education, the association was small and not statistically significant (0.5 points; 95% CI -1.3 to 0.4). In this sample, age and education explained most of the link between income and hypertension.
 
 # Description of data
 
